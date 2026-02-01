@@ -1,0 +1,374 @@
+/* Airline Reservation System - Styles */
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --border: #2d3a4d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --success: #3fb950;
+  --warning: #d29922;
+  --danger: #f85149;
+  --first: #a371f7;
+  --business: #79c0ff;
+  --economy: #8b949e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem 0;
+  color: var(--text);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.form-row {
+  margin-bottom: 0.75rem;
+}
+
+.form-row label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+input, select {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.5rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+#flights-list {
+  min-height: 2rem;
+}
+
+.flight-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.flight-item:last-child {
+  border-bottom: none;
+}
+
+.flight-item .id {
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.flight-item .id:hover {
+  text-decoration: underline;
+}
+
+.flight-item .route {
+  color: var(--muted);
+}
+
+.flight-item .price {
+  color: var(--success);
+}
+
+#seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 1rem 0;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.seat-row .row-label {
+  width: 28px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.seat-cell {
+  width: 32px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.seat-cell.available {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.seat-cell.booked {
+  background: var(--border);
+  color: var(--text);
+}
+
+.seat-cell.first { border-color: var(--first); }
+.seat-cell.business { border-color: var(--business); }
+.seat-cell.economy { border-color: var(--economy); }
+
+.seat-cell.booked.first { background: var(--first); opacity: 0.8; }
+.seat-cell.booked.business { background: var(--business); opacity: 0.8; }
+.seat-cell.booked.economy { background: var(--economy); opacity: 0.8; }
+
+#seat-legend {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+#seat-legend span {
+  margin-right: 1rem;
+}
+
+#book-result, #cancel-result {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+#book-result.success, #cancel-result.success {
+  color: var(--success);
+}
+
+#book-result.error, #cancel-result.error {
+  color: var(--danger);
+}
+
+#waitlist-content ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+#waitlist-content li {
+  margin: 0.25rem 0;
+}
+
+.empty-msg {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ----- Auth (Login / Sign up) ----- */
+body.auth-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.auth-main {
+  max-width: 420px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.auth-tab.active {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.auth-card {
+  display: none;
+  border-radius: 0 8px 8px 8px;
+}
+
+.auth-card.active {
+  display: block;
+}
+
+.auth-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  min-height: 1.25rem;
+}
+
+.auth-error-visible {
+  display: block;
+}
+
+/* ----- Dashboard header ----- */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 0.25rem 0;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-name {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.btn-logout {
+  padding: 0.4rem 0.8rem;
+  background: var(--border);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.btn-logout:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ----- Booking success popup ----- */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup-overlay.visible {
+  display: flex;
+}
+
+.popup-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  max-width: 360px;
+  text-align: center;
+}
+
+.popup-box h3 {
+  margin: 0 0 0.75rem 0;
+  color: var(--success);
+  font-size: 1.2rem;
+}
+
+.popup-box p {
+  margin: 0 0 1rem 0;
+  color: var(--text);
+}
+
+.popup-close {
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+}

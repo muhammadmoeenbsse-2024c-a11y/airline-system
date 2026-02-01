@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Airline Reservation System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="dashboard-header">
+    <div>
+      <h1>Airline Reservation System</h1>
+      <p class="tagline">Domestic (Pakistan provinces) • International (Pakistan ↔ World)</p>
+    </div>
+    <div class="header-user">
+      <span id="user-name" class="user-name"></span>
+      <a href="/logout" id="logout-btn" class="btn-logout">Logout</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Search Flights</h2>
+      <form id="search-form">
+        <div class="form-row">
+          <label>Flight type</label>
+          <select id="flight_type">
+            <option value="">All</option>
+            <option value="domestic">Domestic (Pakistan provinces)</option>
+            <option value="international">International (Pakistan ↔ abroad)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Origin (e.g. KHI, LHE, ISB)</label>
+          <input type="text" id="origin" placeholder="KHI">
+        </div>
+        <div class="form-row">
+          <label>Destination (e.g. LHE, DXB, LHR)</label>
+          <input type="text" id="destination" placeholder="LHE">
+        </div>
+        <div class="form-row">
+          <label>Date (YYYY-MM-DD)</label>
+          <input type="text" id="date" placeholder="2025-02-15">
+        </div>
+        <div class="form-row">
+          <label>Max price (PKR / USD)</label>
+          <input type="number" id="max_price" placeholder="500" min="0" step="10">
+        </div>
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Available Flights</h2>
+      <div id="flights-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Seat Map <span id="seat-map-flight"></span></h2>
+      <p class="hint">Click a flight above to view its seat map (hash-based lookup).</p>
+      <div id="seat-map"></div>
+      <div id="seat-legend"></div>
+    </section>
+
+    <section class="card">
+      <h2>Book a Seat</h2>
+      <form id="book-form">
+        <div class="form-row">
+          <label>Flight ID</label>
+          <input type="text" id="book-flight-id" placeholder="PK101" required>
+        </div>
+        <div class="form-row">
+          <label>Seat number</label>
+          <input type="text" id="book-seat" placeholder="7A" required>
+        </div>
+        <div class="form-row">
+          <label>Passenger name</label>
+          <input type="text" id="book-name" placeholder="John Doe" required>
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" id="book-email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-row">
+          <label>Class</label>
+          <select id="book-class">
+            <option value="economy">Economy</option>
+            <option value="business">Business</option>
+            <option value="first">First</option>
+          </select>
+        </div>
+        <button type="submit">Book</button>
+      </form>
+      <div id="book-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Cancel Booking</h2>
+      <form id="cancel-form">
+        <div class="form-row">
+          <label>Flight ID</label>
+          <input type="text" id="cancel-flight-id" placeholder="PK101" required>
+        </div>
+        <div class="form-row">
+          <label>Booking ID</label>
+          <input type="text" id="cancel-booking-id" placeholder="B1001" required>
+        </div>
+        <div class="form-row">
+          <label>Seat number (optional)</label>
+          <input type="text" id="cancel-seat" placeholder="6A">
+        </div>
+        <button type="submit">Cancel</button>
+      </form>
+      <div id="cancel-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Waitlist <span id="waitlist-flight"></span></h2>
+      <p class="hint">FIFO queue: first in line gets seat when one is freed.</p>
+      <div id="waitlist-content"></div>
+    </section>
+  </main>
+
+  <!-- Booking success popup -->
+  <div id="booking-popup" class="popup-overlay" aria-hidden="true">
+    <div class="popup-box">
+      <h3>Flight booked successfully</h3>
+      <p id="popup-message"></p>
+      <button type="button" id="popup-close" class="popup-close">OK</button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
